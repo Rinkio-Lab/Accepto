@@ -1,4 +1,4 @@
-// app.js — LAN File Server 主应用逻辑
+// app.js — Accepto 主应用逻辑
 // 依赖：i18n 语言文件 → i18n.js → utils.js → app.js
 // 将原先 index.html 中所有应用逻辑提取至此文件
 
@@ -999,7 +999,7 @@ async function loadServerInfo() {
         if (treeFilesSelect) treeFilesSelect.value = treeShowFiles ? '1' : '0';
         const aboutVersion = document.getElementById('aboutVersion');
         if (aboutVersion && serverInfo.version) {
-            aboutVersion.textContent = 'LAN File Server v' + serverInfo.version;
+            aboutVersion.textContent = 'Accepto v' + serverInfo.version;
         }
         document.getElementById('prefsNotice').style.display = 'none';
     } catch (e) {

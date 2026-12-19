@@ -1,10 +1,10 @@
-# 📁 局域网文件共享服务器 (LAN File Server)
+# 📁 Accepto
 
 [![Flask](https://img.shields.io/badge/Flask-3.x-blue)](https://flask.palletsprojects.com/)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-一款轻量、安全、开箱即用的局域网文件共享工具。  
+**Accepto：局域网文件中心（LAN File Hub）** —— 一款轻量、安全、开箱即用的局域网文件服务工具。  
 **无需配置**，启动后同一局域网内的任何设备（手机、电脑、平板）均可通过浏览器访问、下载、预览文件。  
 完美解决团队临时文件交换、跨设备传文件的痛点。
 
@@ -104,7 +104,7 @@ uv run run.py -d H:/ --no-confirm --ip 192.168.1.201
 示例输出：
 ```
 ==================================================
-局域网文件共享服务器 (LAN File Server)
+**Accepto：局域网文件中心（LAN File Hub）**
 ==================================================
 
 ⚠️  警告：

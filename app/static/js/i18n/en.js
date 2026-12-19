@@ -1,7 +1,7 @@
 // i18n/en.js — English translations
 // Exposed as global window.I18N_EN, merged by i18n.js
 window.I18N_EN = {
-    title: 'LAN File Server', search: 'Search files...', up: 'Up', view: 'View',
+    title: 'Accepto: LAN File Hub', subtitle: 'LAN File Hub', search: 'Search files...', up: 'Up', view: 'View',
     sidebar: 'Sidebar', copy: 'Copy', hide: 'Hidden', history: 'Recent',
     theme: 'Theme', refresh: 'Refresh', tree: 'Tree', collapse: 'Collapse All',
     name: 'Name', date: 'Date', type: 'Type', size: 'Size',

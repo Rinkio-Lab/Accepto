@@ -1,7 +1,7 @@
 // i18n/zh.js — 中文翻译表
 // 作为全局变量 window.I18N_ZH 暴露，由 i18n.js 合并加载
 window.I18N_ZH = {
-    title: 'LAN File Server', search: '搜索文件...', up: '向上', view: '视图',
+    title: 'Accepto：局域网文件中心', subtitle: '局域网文件中心', search: '搜索文件...', up: '向上', view: '视图',
     sidebar: '侧边栏', copy: '复制', hide: '隐藏', history: '最近', theme: '切换主题',
     refresh: '刷新', tree: '目录树', collapse: '折叠全部',
     name: '名称', date: '修改日期', type: '类型', size: '大小',

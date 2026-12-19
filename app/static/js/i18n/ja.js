@@ -1,7 +1,7 @@
 // i18n/ja.js — 日本語翻訳
 // Exposed as global window.I18N_JA, merged by i18n.js
 window.I18N_JA = {
-    title: 'LAN File Server', search: 'ファイル検索...', up: '上へ', view: '表示',
+    title: 'Accepto: LAN ファイルハブ', subtitle: 'LAN ファイルハブ', search: 'ファイル検索...', up: '上へ', view: '表示',
     sidebar: 'サイドバー', copy: 'コピー', hide: '隠し', history: '履歴',
     theme: 'テーマ', refresh: '更新', tree: 'ツリー', collapse: '全て折り畳む',
     name: '名前', date: '更新日', type: '種類', size: 'サイズ',

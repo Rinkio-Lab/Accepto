@@ -8,7 +8,7 @@
 
 ```bash
 # 1. 获取项目代码（下载 ZIP 或复制文件夹）
-cd FileServer
+cd Accepto
 
 # 2. 安装 Python 3.12+（推荐 uv 管理）
 # 安装 uv: https://docs.astral.sh/uv/

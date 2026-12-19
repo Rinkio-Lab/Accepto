@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""admin_panel.py — LAN File Server 桌面管理后台（启动器）
+"""admin_panel.py — Accepto 桌面管理后台（启动器）
 
 定位：纯 GUI 启动器 + 日志查看器，与服务器逻辑完全解耦。
 - 不导入 Flask / app 包，不持有服务器实例
@@ -20,7 +20,7 @@ from tkinter import ttk, messagebox, filedialog
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 RUN_SCRIPT = PROJECT_ROOT / 'run.py'
-APP_VERSION = '0.3.0'
+APP_VERSION = '0.4.0'
 
 # ---------- 主题色板（Catppuccin Mocha 改编）----------
 COLORS = {
@@ -289,7 +289,7 @@ class StatusDot(tk.Canvas):
 class AdminPanel(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("LAN File Server · 启动器")
+        self.title("Accepto（局域网文件中心）· 启动器")
         self.geometry("920x700")
         self.minsize(780, 520)
         self.configure(bg=COLORS["bg"])
@@ -321,7 +321,7 @@ class AdminPanel(tk.Tk):
         titlebar = tk.Frame(self, bg=COLORS["bg_surface"], height=52)
         titlebar.pack(fill=tk.X)
         titlebar.pack_propagate(False)
-        tk.Label(titlebar, text="📁  LAN File Server", font=("Segoe UI", 16, "bold"),
+        tk.Label(titlebar, text="📁  Accepto", font=("Segoe UI", 16, "bold"),
                 fg=COLORS["text"], bg=COLORS["bg_surface"]).pack(side=tk.LEFT, padx=20, pady=10)
         self.status_dot = StatusDot(titlebar, size=12)
         self.status_dot.pack(side=tk.LEFT, padx=(0, 8))

@@ -1,7 +1,7 @@
 {
-  "name": "LAN File Server",
-  "short_name": "FileServer",
-  "description": "局域网文件共享服务器",
+  "name": "Accepto：局域网文件中心",
+  "short_name": "Accepto",
+  "description": "Accepto（LAN File Hub）— 局域网文件浏览、预览与共享",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1117",

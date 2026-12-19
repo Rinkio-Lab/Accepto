@@ -1,7 +1,7 @@
-// LAN File Server — Service Worker
+// Accepto — Service Worker
 // 策略：静态资源网络优先（局域网内服务器几乎总在线，改完代码能立刻生效），
 //       仅在同源接口/文件流之外做缓存，断网时回落到缓存。
-const CACHE_NAME = 'fileserver-v0.3.0';
+const CACHE_NAME = 'accepto-v0.4.0';
 const ASSETS = [
     '/',
     '/static/vendor/fontawesome-6.0.0-beta3/css/all.min.css',

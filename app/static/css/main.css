@@ -1,5 +1,5 @@
 /* ============================================================
-   LAN File Server — 主样式表
+   Accepto — 主样式表
    从 app/templates/index.html <style> 块提取
    ============================================================ */
 
@@ -95,6 +95,11 @@ button { cursor: pointer; }
 }
 #titlebar .app-icon { font-size: 18px; color: var(--accent); margin-right: 4px; }
 #titlebar .app-name { font-weight: 600; font-size: 13px; color: var(--text-primary); }
+#titlebar .app-sub {
+    font-size: 11px; color: var(--text-muted); margin-left: 6px;
+    padding-left: 7px; border-left: 1px solid var(--border);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw;
+}
 #titlebar .spacer { flex: 1; }
 #titlebar button {
     -webkit-app-region: no-drag;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# run.py — LAN File Server 启动入口
+# run.py — Accepto 启动入口
 """支持 CLI 参数模式和交互式模式两种启动方式
 
 设计要点：
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 from config import Config, load_settings, save_settings
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -141,7 +141,7 @@ def parse_args():
     )
     parser.add_argument(
         '-v', '--version', action='version',
-        version=f'LAN File Server v{__version__}',
+        version=f'Accepto v{__version__}',
         help='显示版本号'
     )
 
@@ -157,7 +157,7 @@ def interactive_main(default_dir: str | None = None) -> str:
     import questionary
 
     print("\n" + "=" * 50)
-    print("局域网文件共享服务器 (LAN File Server)")
+    print("Accepto：局域网文件中心（LAN File Hub）")
     print("=" * 50)
     print("\n⚠️  警告：\n1. 当前服务使用 HTTP 明文传输\n2. 局域网内其他设备可以访问\n3. 请勿共享敏感文件\n4. 请仅在受信局域网内使用\n")
     if not questionary.confirm("我理解风险并愿意开启共享？").ask():

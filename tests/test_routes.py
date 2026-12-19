@@ -175,7 +175,7 @@ class TestRoutes:
     def test_index(self, client):
         resp = client.get("/")
         assert resp.status_code == 200
-        assert b"LAN File Server" in resp.data
+        assert b"Accepto" in resp.data
 
 
 class TestWatchAndMounts:

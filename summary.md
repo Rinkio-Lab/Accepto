@@ -20,7 +20,7 @@
 
 ## 问题文件 (Top 5)
 
-### 1. E:\Projects\FileServer\app\routes.py (得分: 53.24)
+### 1. E:\Projects\Accepto\app\routes.py (得分: 53.24)
 **问题分类**: 🔄 复杂度问题:12, 📝 注释问题:1, ⚠️ 其他问题:7
 
 **主要问题**:
@@ -45,7 +45,7 @@
 - 函数 'api_server_config' () 复杂度过高 (15)，建议简化
 - 代码注释率较低 (9.66%)，建议增加注释
 
-### 2. E:\Projects\FileServer\run.py (得分: 52.63)
+### 2. E:\Projects\Accepto\run.py (得分: 52.63)
 **问题分类**: 🔄 复杂度问题:2, 📝 注释问题:1, ⚠️ 其他问题:2
 
 **主要问题**:
@@ -55,15 +55,15 @@
 - 函数 'main' () 复杂度严重过高 (25)，必须简化
 - 代码注释率较低 (9.42%)，建议增加注释
 
-### 3. E:\Projects\FileServer\app\__init__.py (得分: 46.24)
+### 3. E:\Projects\Accepto\app\__init__.py (得分: 46.24)
 **问题分类**: ⚠️ 其他问题:1
 
 **主要问题**:
 - 函数 'create_app' () 较长 (43 行)，可考虑重构
 
-### 4. E:\Projects\FileServer\app\security.py (得分: 45.95)
+### 4. E:\Projects\Accepto\app\security.py (得分: 45.95)
 
-### 5. E:\Projects\FileServer\app\utils.py (得分: 45.24)
+### 5. E:\Projects\Accepto\app\utils.py (得分: 45.24)
 **问题分类**: ⚠️ 其他问题:1
 
 **主要问题**:

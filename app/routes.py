@@ -20,10 +20,17 @@ logger = logging.getLogger(__name__)
 
 @lru_cache(maxsize=1)
 def _package_version() -> str:
-    """读取安装包版本（pyproject 里声明的 fileserver 版本），失败返回空串"""
+    """读取 pyproject.toml 里声明的版本号，失败返回空串
+
+    不走 importlib.metadata：本项目通常以源码方式 `uv run`，
+    dist-info 不一定存在，读 pyproject 更稳。
+    """
     try:
-        from importlib.metadata import version
-        return version('fileserver')
+        import tomllib
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        with open(root / 'pyproject.toml', 'rb') as f:
+            return str(tomllib.load(f)['project']['version'])
     except Exception:
         return ''
 
