@@ -25,6 +25,9 @@
 - ✅ **深浅主题** – 深色/浅色/跟随系统，一键切换，localStorage 持久化
 - ✅ **安全隔离** – `realpath` + 分隔符精确匹配，防路径穿越与符号链接逃逸
 - ✅ **跨平台** – Windows / Linux / macOS 全支持
+- ✅ **文件图标库** – 内置 [dmhendricks/file-icon-vectors](https://github.com/dmhendricks/file-icon-vectors)（vivid / classic / square-o 三套 + Font Awesome 兜底），设置里随时切换，完全离线
+- ✅ **文件属性识别** – 读取 Windows 隐藏/系统/只读属性（POSIX 按点文件与权限位推断）；隐藏文件灰显 + `(*)` + tooltip，系统文件带 `SYS` 徽标，两类都能在设置里统一开关
+- ✅ **可扩展设置中心** – 折叠态是设置项列表，展开后变「左侧分类导航 + 右侧内容」（宽约 2/3 屏），为后续设置项留好结构
 - ✅ **移动端适配** – 响应式布局，触控友好，侧边栏滑入/滑出
 - ✅ **模块化** – 清晰项目结构，易于维护和扩展
 
@@ -264,6 +267,7 @@ class Config:
 | Font Awesome | 6.0.0-beta3 | `vendor/fontawesome-6.0.0-beta3/` | `cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/` | 下载新版 CSS + webfonts，替换目录 |
 | highlight.js | 11.9.0 | `vendor/highlight-11.9.0/` | `cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/` | 替换 JS + 主题 CSS 文件 |
 | marked.js | 12.0.0 | `vendor/marked-12.0.0/` | `cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/` | 替换 marked.min.js |
+| File Icon Vectors | 1.0.0 | `vendor/file-icon-vectors/` | `registry.npmmirror.com/file-icon-vectors/-/file-icon-vectors-1.0.0.tgz` | 解包后取 `dist/file-icon-vectors.min.css` 与 `icons/{classic,vivid,square-o}` |
 
 **更新方法**：下载新版文件 → 替换 `app/static/vendor/<lib>-<version>/` 目录 → 修改 `app/templates/index.html` 中的引用路径（版本号）。
 
