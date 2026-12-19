@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="manifest" href="/static/manifest.json">
+    <title>LAN File Server</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+    <!-- 外部依赖 -->
+    <link rel="stylesheet" href="/static/vendor/fontawesome-6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/vendor/highlight-11.9.0/github-dark.min.css" id="hljs-theme">
+    <link rel="stylesheet" href="/static/vendor/file-icon-vectors/file-icon-vectors.min.css">
+    <script src="/static/vendor/marked-12.0.0/marked.min.js"></script>
+    <script src="/static/vendor/highlight-11.9.0/highlight.min.js"></script>
+    <!-- 项目样式 -->
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body data-default-lang="{{ default_lang }}">
+    <!-- 服务端配置注入（全局变量，各 .js 文件读取） -->
+    <script>
+        window.SERVER_CONFIG = {
+            defaultLang: '{{ default_lang }}',
+            allowUpload: {{ allow_upload|lower }}
+        };
+    </script>
+
+    <!-- ===== 主应用布局 ===== -->
+    <div id="app">
+        <!-- 标题栏 -->
+        <div id="titlebar">
+            <i class="fas fa-server app-icon"></i>
+            <span class="app-name">LAN File Server</span>
+            <span class="spacer"></span>
+            <button id="btnHistoryBack" title="返回" disabled><i class="fas fa-arrow-left"></i></button>
+            <button id="btnHistoryForward" title="前进" disabled><i class="fas fa-arrow-right"></i></button>
+            <button id="btnRefresh" title="刷新"><i class="fas fa-sync-alt"></i></button>
+            <button id="btnLang" title="语言"><i class="fas fa-language"></i></button>
+            <button id="btnTheme" title="切换主题"><i class="fas fa-moon"></i></button>
+            <button id="btnInfo" title="服务器信息"><i class="fas fa-qrcode"></i></button>
+        </div>
+
+        <!-- Ribbon 工具栏 -->
+        <div id="ribbon">
+            <div class="ribbon-group">
+                <button id="btnBack" title="向上一级"><i class="fas fa-level-up-alt fa-rotate-90"></i><span class="ribbon-label" data-i18n="up">向上</span></button>
+            </div>
+            <div class="ribbon-group">
+                <button id="btnViewToggle" title="切换视图"><i class="fas fa-th-list"></i><span class="ribbon-label" data-i18n="view">视图</span></button>
+                <button id="btnSidebarToggle" title="切换侧边栏"><i class="fas fa-bars"></i><span class="ribbon-label" data-i18n="sidebar">侧边栏</span></button>
+            </div>
+            <div class="ribbon-group">
+                <button id="btnCopyLink" title="复制链接"><i class="fas fa-link"></i><span class="ribbon-label" data-i18n="copy">复制</span></button>
+            </div>
+            <div class="ribbon-group">
+                <button id="btnHiddenToggle" title="显示/隐藏点文件"><i class="fas fa-eye"></i><span class="ribbon-label" data-i18n="hide">隐藏</span></button>
+            </div>
+            <div class="ribbon-group" id="recentDirsGroup" style="position:relative;">
+                <button id="btnRecentDirs" title="最近访问"><i class="fas fa-history"></i><span class="ribbon-label" data-i18n="history">最近</span></button>
+                <div id="recentDropdown" style="display:none;position:absolute;top:100%;left:0;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);z-index:100;min-width:220px;max-height:300px;overflow-y:auto;"></div>
+            </div>
+            <div class="ribbon-group" id="typeFilterGroup">
+                <button class="type-chip active" data-type="all" data-i18n="all">全部</button>
+                <button class="type-chip" data-type="folder"><i class="fas fa-folder"></i> <span data-i18n="folder">文件夹</span></button>
+                <button class="type-chip" data-type="image"><i class="fas fa-image"></i> <span data-i18n="image">图片</span></button>
+                <button class="type-chip" data-type="video"><i class="fas fa-video"></i> <span data-i18n="video">视频</span></button>
+                <button class="type-chip" data-type="audio"><i class="fas fa-music"></i> <span data-i18n="audio">音频</span></button>
+                <button class="type-chip" data-type="document"><i class="fas fa-file-alt"></i> <span data-i18n="document">文档</span></button>
+                <button class="type-chip" data-type="archive"><i class="fas fa-file-zipper"></i> <span data-i18n="archive">压缩包</span></button>
+                <button class="type-chip" data-type="other"><i class="fas fa-file"></i> <span data-i18n="other">其他</span></button>
+            </div>
+            <span class="spacer" style="flex:1;"></span>
+            <div class="ribbon-group">
+                <input type="text" id="searchInput" placeholder="搜索文件..." data-i18n="search" autocomplete="off">
+            </div>
+        </div>
+
+        <!-- 地址栏 -->
+        <div id="addressbar">
+            <i class="fas fa-folder-open addr-icon"></i>
+            <div id="breadcrumb"></div>
+        </div>
+
+        <!-- 主体区域 -->
+        <div id="main-area">
+            <!-- 侧边栏目录树 -->
+            <div id="sidebar">
+                <div id="sidebar-header">
+                    <span data-i18n="tree">目录树</span>
+                    <button id="btnCollapseTree" title="折叠全部"><i class="fas fa-compress-alt"></i></button>
+                </div>
+                <div id="tree-container"></div>
+            </div>
+            <div id="sidebar-resizer"></div>
+            <!-- 内容区 -->
+            <div id="content">
+                <div id="file-area"></div>
+            </div>
+        </div>
+
+        <!-- 状态栏 -->
+        <div id="statusbar">
+            <span class="status-item" id="statusCount"><i class="fas fa-file"></i> <span id="statusText">—</span></span>
+            <span class="status-sep">|</span>
+            <span class="status-item"><i class="fas fa-hdd"></i> <span id="dirSizeText">—</span></span>
+            <span class="status-sep">|</span>
+            <span class="status-item" id="statusPath"><i class="fas fa-folder"></i> <span id="statusPathText">/</span></span>
+        </div>
+    </div>
+
+    <!-- ===== 预览模态框 ===== -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="previewTitle">预览</h3>
+                <button onclick="closePreview()">&times;</button>
+            </div>
+            <div class="modal-body" id="previewContent"></div>
+            <div class="modal-footer">
+                <a id="previewCopyBtn" class="btn btn-secondary" href="#"><i class="fas fa-copy"></i> <span data-i18n="copyLink">复制链接</span></a>
+                <a id="downloadBtn" class="btn btn-primary" target="_blank"><i class="fas fa-download"></i> <span data-i18n="download">下载</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 移动端侧边栏遮罩 ===== -->
+    <div id="mobile-overlay"></div>
+
+    <!-- ===== 设置面板（右侧滑出，可展开成左侧导航 + 右侧选项）===== -->
+    <div id="info-panel">
+        <div id="info-header">
+            <button id="btnInfoExpand" title="展开 / 收起导航"><i class="fas fa-bars"></i></button>
+            <span data-i18n="serverInfo">⚙ 设置</span>
+            <button id="btnCloseInfo" title="关闭">&times;</button>
+        </div>
+        <div id="info-layout">
+            <nav id="info-nav">
+                <div class="nav-item active" data-pane="pane-access"><i class="fas fa-qrcode"></i><span data-i18n="navAccess">访问与二维码</span></div>
+                <div class="nav-item" data-pane="pane-appearance"><i class="fas fa-palette"></i><span data-i18n="navAppearance">外观</span></div>
+                <div class="nav-item" data-pane="pane-display"><i class="fas fa-eye"></i><span data-i18n="navDisplay">文件显示</span></div>
+                <div class="nav-item" data-pane="pane-server"><i class="fas fa-server"></i><span data-i18n="navServer">服务器</span></div>
+                <div class="nav-item" data-pane="pane-about"><i class="fas fa-circle-info"></i><span data-i18n="navAbout">关于</span></div>
+            </nav>
+            <div id="info-body">
+                <!-- 访问与二维码 -->
+                <section class="info-pane active" id="pane-access">
+                    <div class="info-section">
+                        <div class="info-section-title" data-i18n-title="scanToAccess"><i class="fas fa-qrcode"></i> 手机扫码访问</div>
+                        <div class="qr-box"><img id="qrImage" src="" alt="QR Code"></div>
+                        <div class="qr-url" id="qrUrlText">—</div>
+                        <div class="info-hint" data-i18n="qrHint">二维码取自标记地址，手机需与本机同一局域网；也可用 --ip 指定网卡</div>
+                        <button id="btnCopyQrUrl" class="info-btn btn-secondary"><i class="fas fa-copy"></i> <span data-i18n="copyQrUrl">复制链接</span></button>
+                    </div>
+                    <div class="info-section">
+                        <div class="info-section-title" data-i18n-title="accessUrls"><i class="fas fa-network-wired"></i> 访问地址</div>
+                        <div id="accessUrlList"></div>
+                        <div class="info-hint" data-i18n="clickSwitchQr">点击地址可切换二维码</div>
+                    </div>
+                </section>
+
+                <!-- 外观 -->
+                <section class="info-pane" id="pane-appearance">
+                    <div class="info-section">
+                        <div class="info-section-title"><i class="fas fa-palette"></i> <span data-i18n="navAppearance">外观</span></div>
+                        <label class="setting-row"><span data-i18n="cfgLang">语言</span>
+                            <select id="cfgLang">
+                                <option value="zh">中文</option>
+                                <option value="en">English</option>
+                                <option value="ja">日本語</option>
+                            </select>
+                        </label>
+                        <label class="setting-row"><span data-i18n="cfgTheme">主题</span>
+                            <select id="cfgTheme">
+                                <option value="dark">深色</option>
+                                <option value="light">浅色</option>
+                                <option value="auto">跟随系统</option>
+                            </select>
+                        </label>
+                        <label class="setting-row"><span data-i18n="cfgIconStyle">图标风格</span>
+                            <select id="cfgIconStyle">
+                                <option value="vivid">Vivid（彩色）</option>
+                                <option value="classic">Classic（经典）</option>
+                                <option value="square-o">Square-o（方形）</option>
+                                <option value="fa">Font Awesome（单色）</option>
+                            </select>
+                        </label>
+                        <div class="info-hint" data-i18n="iconHint">图标来自 File Icon Vectors，本地内置，离线可用</div>
+                    </div>
+                </section>
+
+                <!-- 文件显示 -->
+                <section class="info-pane" id="pane-display">
+                    <div class="info-section">
+                        <div class="info-section-title"><i class="fas fa-eye"></i> <span data-i18n="navDisplay">文件显示</span></div>
+                        <label class="setting-row"><span data-i18n="cfgShowHidden">显示隐藏文件</span>
+                            <select id="cfgShowHidden">
+                                <option value="1">是</option>
+                                <option value="0">否</option>
+                            </select>
+                        </label>
+                        <label class="setting-row"><span data-i18n="cfgShowSystem">显示系统文件</span>
+                            <select id="cfgShowSystem">
+                                <option value="1">是</option>
+                                <option value="0">否</option>
+                            </select>
+                        </label>
+                        <label class="setting-row"><span data-i18n="cfgTreeFiles">目录树显示文件</span>
+                            <select id="cfgTreeFiles">
+                                <option value="1">是</option>
+                                <option value="0">否</option>
+                            </select>
+                        </label>
+                        <div class="info-hint" data-i18n="attrHint">隐藏文件用灰色显示并带 (*) 标记；系统文件默认隐藏，可在上方打开</div>
+                    </div>
+                </section>
+
+                <!-- 服务器 -->
+                <section class="info-pane" id="pane-server">
+                    <div class="info-section">
+                        <div class="info-section-title" data-i18n-title="serverSettings"><i class="fas fa-server"></i> 服务器设置（重启后生效）</div>
+                        <label class="setting-row"><span data-i18n="cfgPort">端口</span>
+                            <input type="number" id="cfgPort" min="1" max="65535" value="5000">
+                        </label>
+                        <label class="setting-row"><span data-i18n="cfgHost">监听地址</span>
+                            <select id="cfgHost"></select>
+                        </label>
+                        <button id="btnSaveConfig" class="info-btn btn-primary"><i class="fas fa-save"></i> <span data-i18n="saveConfig">保存配置</span></button>
+                        <div id="cfgNotice" class="notice-box" style="display:none;"></div>
+                    </div>
+                </section>
+
+                <!-- 关于 -->
+                <section class="info-pane" id="pane-about">
+                    <div class="info-section">
+                        <div class="info-section-title"><i class="fas fa-circle-info"></i> <span data-i18n="navAbout">关于</span></div>
+                        <div class="info-hint" id="aboutVersion">LAN File Server</div>
+                        <div class="info-hint" data-i18n="shortcutHint">快捷键：Alt+← / Alt+→ 历史目录，F5 刷新，Esc 关闭预览</div>
+                    </div>
+                </section>
+
+                <div id="prefs-bar">
+                    <button id="btnSavePrefs" class="info-btn btn-primary"><i class="fas fa-check"></i> <span data-i18n="applyPrefs">应用偏好</span></button>
+                    <div id="prefsNotice" class="notice-box" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="info-overlay"></div>
+
+    <!-- ===== JavaScript 加载（顺序至关重要）===== -->
+    <!-- 1. 语言包（定义 window.I18N_ZH/EN/JA） -->
+    <script src="/static/js/i18n/zh.js"></script>
+    <script src="/static/js/i18n/en.js"></script>
+    <script src="/static/js/i18n/ja.js"></script>
+    <!-- 2. i18n 运行时（合并语言包，定义 t()/toggleLang/applyLanguage/injectI18n） -->
+    <script src="/static/js/i18n.js"></script>
+    <!-- 3. 工具函数（formatSize/formatTime/getFileIcon/escapeHtml/debounce/normalizePath/getFileCategory） -->
+    <script src="/static/js/utils.js"></script>
+    <!-- 3.5 文件图标主题（File Icon Vectors 封装 + Font Awesome 兜底，依赖 utils.js 的 getFileIcon） -->
+    <script src="/static/js/fileicons.js"></script>
+    <!-- 4. 主应用逻辑（状态、路由、渲染、预览、面板、上传、事件绑定、初始化） -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

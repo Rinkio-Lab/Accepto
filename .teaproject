@@ -1,0 +1,20 @@
+# ---- 标识区（手写，扫描器不覆盖）----
+name: "FileServer"
+path: E:\Projects\FileServer
+type: backend
+category: "文件/系统工具"
+language: Python
+tech_stack: [Flask]
+status: 已完成
+quality: 粗糙
+description: "局域网文件共享 Flask 应用，含管理面板与中/英/日三语 i18n；routes.py 约 800 行 + admin_panel.py 490 行 + run.py 226 行，README 8.8KB。"
+intent: "2026-08 想在浏览器里局域网传文件并带管理面板，练 Flask 分层与三语 i18n。"
+tags: [Flask, 文件共享, 局域网, Web]
+ai: true
+
+# ---- 自动区（每次 scan 刷新）----
+# last_active / created / code_files / code_size_kb / total_size_mb / git / deps
+# （种子阶段不写，由首次 tea scan 刷新填充）
+
+# ---- 操作与备注（手写）----
+# notes: ""

@@ -1,0 +1,17 @@
+[project]
+name = "fileserver"
+version = "0.3.0"
+description = "轻量级局域网文件共享服务器——免配置、只读安全、开箱即用"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1.2",
+    "questionary>=2.1.1",
+    "qrcode>=7.0",
+    "cryptography>=41.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
